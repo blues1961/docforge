@@ -124,6 +124,10 @@ class ManualMarkdownValidator:
             return f"# Guide d’exploitation de {project_name}"
         if blueprint.document_title == "Référence développeur":
             return f"# Référence développeur de {project_name}"
+        if blueprint.document_kind == "hugo-contributor-guide":
+            return f"# Guide de contribution Hugo de {project_name}"
+        if blueprint.document_kind == "hugo-operator-guide":
+            return f"# Guide d’exploitation Hugo de {project_name}"
         if blueprint.document_kind == "generic-guide":
             return f"# Guide de {project_name}"
         return f"# Guide utilisateur de {project_name}"
@@ -346,6 +350,9 @@ class ManualMarkdownValidator:
             for endpoint in payload.get("service_endpoints", {}).get("endpoints", [])
             if endpoint.get("validity") == "valid" and endpoint.get("url")
         }
+        hugo = payload.get("hugo", {})
+        if isinstance(hugo, dict) and hugo.get("base_url"):
+            valid_urls.add(hugo["base_url"])
         invalid_urls = {
             endpoint.get("url")
             for endpoint in payload.get("service_endpoints", {}).get("endpoints", [])

@@ -50,6 +50,7 @@ from docforge.profiles import (
 )
 from docforge.remediation import generate_remediation_plan
 from docforge.storage_paths import ensure_project_storage_migrated
+from docforge.constants import DEFAULT_OLLAMA_MODEL
 
 app = typer.Typer(
     name="docforge",
@@ -221,7 +222,7 @@ def manual_build_command(
     """Construire et valider les manuels du projet dans un aperçu sécurisé.
 
     Exemple déterministe : docforge manual build ~/projets/gestionnaireMDP
-    Exemple avec Ollama : docforge manual build . --model qwen3.5:4b
+    Exemple avec Ollama : docforge manual build . --model gemma4:26b
     """
     try:
         state = build_manual(project, output_dir=output_dir, model=model, num_ctx=num_ctx, max_output_tokens=max_output_tokens, document_ids=document_id, all_documents=all_documents, dry_run=dry_run)
@@ -799,7 +800,7 @@ def generate_command(
         help="Chemin du projet à documenter.",
     ),
     model: str = typer.Option(
-        "gemma4:latest",
+        DEFAULT_OLLAMA_MODEL,
         "--model",
         "-m",
         help="Modèle Ollama utilisé.",

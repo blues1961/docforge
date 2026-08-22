@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from docforge.manual_benchmark import OllamaClient
+from docforge.constants import DEFAULT_OLLAMA_MODEL
 from docforge.manual_deterministic import ManualDeterministicContentBuilder
 from docforge.manual_service import ManualPreparationService
 from docforge.manual_blueprint import ManualBlueprintRegistry
@@ -22,6 +23,8 @@ DOCUMENT_DESTINATIONS = {
     "user-guide": "guide-utilisateur.md",
     "operator-guide": "guide-exploitation.md",
     "developer-reference": "reference-developpeur.md",
+    "hugo-contributor-guide": "guide-contribution.md",
+    "hugo-operator-guide": "guide-exploitation.md",
 }
 
 
@@ -42,7 +45,7 @@ def _h1(title: str, name: str) -> str:
 
 
 def _manual_config(project: Path) -> dict[str, Any]:
-    merged: dict[str, Any] = {}
+    merged: dict[str, Any] = {"model": DEFAULT_OLLAMA_MODEL}
     for path in (Path.home() / ".config" / "docforge" / "config.yml", project / ".docforge.yml"):
         if path.is_file():
             try:
@@ -83,7 +86,7 @@ def build_manual(project: Path, *, output_dir: Path | None = None, model: str | 
     if required_sections and model:
         print(f"Appels Ollama prévus : {len(required_sections)}")
     if required_sections and not model and not dry_run:
-        raise ValueError("Certaines sections nécessitent un modèle Ollama :\n- " + "\n- ".join(required_sections) + "\nRelancez avec :\ndocforge manual build . --model qwen3.5:4b")
+        raise ValueError("Certaines sections nécessitent un modèle Ollama :\n- " + "\n- ".join(required_sections) + f"\nRelancez avec :\ndocforge manual build . --model {DEFAULT_OLLAMA_MODEL}")
     if not selected <= set(available):
         raise ValueError("document-id inconnu : " + ", ".join(sorted(selected - set(available))))
     state: dict[str, Any] = {"schema_version": 1, "project": str(project), "project_name": knowledge.get("project", {}).get("name"), "display_name": _display_name(knowledge), "output_dir": str(target), "generation_state": "running", "final_state": "running", "documents": {}, "multidocument_validation": {"executed": False, "deferred": selected != set(available)}}

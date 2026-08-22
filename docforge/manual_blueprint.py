@@ -58,6 +58,12 @@ class ManualBlueprintRegistry:
         if profile_name == "python-cli":
             return (self._python_cli_blueprint(),)
 
+        if profile_name == "hugo-static":
+            return (
+                self._hugo_contributor_guide_blueprint(),
+                self._hugo_operator_guide_blueprint(),
+            )
+
         if profile_name == "django-react":
             return (self._django_react_blueprint(),)
 
@@ -586,4 +592,71 @@ class ManualBlueprintRegistry:
             document_title="Guide",
             document_audience="user",
             document_kind="generic-guide",
+        )
+
+    def _hugo_contributor_guide_blueprint(self) -> ManualBlueprint:
+        return ManualBlueprint(
+            profile_name="hugo-static",
+            document_identifier="hugo-contributor-guide",
+            document_title="Guide de contribution Hugo",
+            document_audience="contributor",
+            document_kind="hugo-contributor-guide",
+            sections=(
+                ManualSectionDefinition(
+                    "hugo-contributor-presentation", "Présentation du site",
+                    "Présenter le site Hugo à partir de sa configuration détectée.",
+                    ("project", "profile", "hugo"),
+                ),
+                ManualSectionDefinition(
+                    "hugo-content", "Publier du contenu Markdown",
+                    "Décrire les sections de contenu et taxonomies détectées.",
+                    ("hugo.content_sections", "hugo.taxonomies"),
+                ),
+                ManualSectionDefinition(
+                    "hugo-customization", "Personnaliser le rendu",
+                    "Décrire les emplacements détectés pour les layouts et ressources.",
+                    ("hugo.layout_directories", "hugo.asset_directories", "hugo.static_directories"),
+                ),
+                ManualSectionDefinition(
+                    "hugo-build", "Construire le site",
+                    "Fournir uniquement la commande de construction démontrée.",
+                    ("hugo.build_command", "hugo.config_file"),
+                ),
+                ManualSectionDefinition(
+                    "hugo-limitations", "Limites des informations disponibles",
+                    "Indiquer ce qui n’est pas démontré par les faits analysés.",
+                    ("limitations", "source_traceability"),
+                ),
+            ),
+        )
+
+    def _hugo_operator_guide_blueprint(self) -> ManualBlueprint:
+        return ManualBlueprint(
+            profile_name="hugo-static",
+            document_identifier="hugo-operator-guide",
+            document_title="Guide d’exploitation Hugo",
+            document_audience="operator",
+            document_kind="hugo-operator-guide",
+            sections=(
+                ManualSectionDefinition(
+                    "hugo-operator-presentation", "Périmètre d’exploitation",
+                    "Présenter l’URL publique et la configuration détectées.",
+                    ("project", "hugo.base_url", "hugo.config_file"),
+                ),
+                ManualSectionDefinition(
+                    "hugo-operator-build", "Construction",
+                    "Décrire la construction du site selon les preuves disponibles.",
+                    ("hugo.build_command",),
+                ),
+                ManualSectionDefinition(
+                    "hugo-operator-deployment", "Publication",
+                    "Décrire le script de publication détecté sans exposer de secret.",
+                    ("hugo.deploy_script", "hugo.base_url"),
+                ),
+                ManualSectionDefinition(
+                    "hugo-limitations", "Limites des informations disponibles",
+                    "Indiquer ce qui n’est pas démontré par les faits analysés.",
+                    ("limitations", "source_traceability"),
+                ),
+            ),
         )

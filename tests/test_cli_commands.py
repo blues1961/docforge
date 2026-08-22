@@ -4,6 +4,7 @@ from pathlib import Path
 from typer.testing import CliRunner
 
 from docforge.cli import app
+from docforge.constants import DEFAULT_OLLAMA_MODEL
 
 
 runner = CliRunner()
@@ -23,6 +24,23 @@ def test_cli_help_lists_main_commands() -> None:
     assert "knowledge" in result.stdout
     assert "profile" in result.stdout
     assert "verify-invariants" in result.stdout
+
+
+def test_generate_uses_gemma4_26b_by_default(tmp_path: Path, monkeypatch) -> None:
+    import docforge.cli as module
+
+    captured = {}
+
+    def fake_generate_preview_with_llm(**kwargs):
+        captured.update(kwargs)
+        return []
+
+    monkeypatch.setattr(module, "generate_preview_with_llm", fake_generate_preview_with_llm)
+
+    result = runner.invoke(app, ["generate", str(tmp_path)])
+
+    assert result.exit_code == 0
+    assert captured["model"] == DEFAULT_OLLAMA_MODEL
 
 
 def test_document_command_distinguishes_profiles() -> None:

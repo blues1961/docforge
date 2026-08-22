@@ -353,9 +353,27 @@ def test_unwrap_single_markdown_fence() -> None:
 
 
 def test_ollama_client_parses_successful_response() -> None:
-    client = OllamaClient(base_url='http://localhost:11434', timeout_seconds=30, urlopen_impl=UrlopenSequence([{'response': 'ok', 'done_reason': 'stop'}]))
+    requests = []
+
+    def urlopen_impl(request, timeout=0):
+        requests.append(json.loads(request.data.decode('utf-8')))
+        return FakeHTTPResponse(json.dumps({'response': 'ok', 'done_reason': 'stop'}).encode('utf-8'))
+
+    client = OllamaClient(base_url='http://localhost:11434', timeout_seconds=30, urlopen_impl=urlopen_impl)
     payload = client.generate(model='qwen3.5:4b', prompt='Prompt', num_ctx=8192, temperature=0, seed=42, max_output_tokens=256)
     assert payload['response'] == 'ok'
+    assert requests == [{
+        'model': 'qwen3.5:4b',
+        'prompt': 'Prompt',
+        'stream': False,
+        'think': False,
+        'options': {
+            'num_ctx': 8192,
+            'temperature': 0,
+            'num_predict': 256,
+            'seed': 42,
+        },
+    }]
 
 
 def test_ollama_client_reports_http_error_for_missing_model() -> None:

@@ -13,6 +13,8 @@ class ManualDeterministicContentBuilder:
         "operator-start-stop", "operator-migrations-administration", "operator-backup-restore",
         "operator-deployment", "operator-environment-variables", "operator-protected-documents",
         "operator-security", "operator-troubleshooting", "operator-limitations",
+        "hugo-contributor-presentation", "hugo-content", "hugo-customization", "hugo-build",
+        "hugo-operator-presentation", "hugo-operator-build", "hugo-operator-deployment", "hugo-limitations",
         "user-presentation", "user-roles", "user-access", "user-authentication",
         "user-main-features", "user-application-usage", "user-functional-administration",
         "user-troubleshooting", "user-limitations", "user-security", "operator-security", "developer-routes-api",
@@ -102,6 +104,37 @@ class ManualDeterministicContentBuilder:
         return None
 
     def render_section(self, knowledge: ManualKnowledge, section_identifier: str) -> str:
+        if section_identifier.startswith("hugo-"):
+            hugo = knowledge.hugo
+            if section_identifier == "hugo-contributor-presentation":
+                title = hugo.get("site_title") or knowledge.project.name
+                language = hugo.get("language_code")
+                return f"{title} est un site statique construit avec Hugo." + (f" Sa langue configurée est `{language}`." if language else "") + "\n"
+            if section_identifier == "hugo-content":
+                sections = hugo.get("content_sections") or []
+                taxonomies = hugo.get("taxonomies") or []
+                lines = ["Les sections de contenu Markdown détectées sont :", "", *[f"- `{item}`" for item in sections]]
+                if taxonomies:
+                    lines.extend(["", "Taxonomies détectées : " + ", ".join(f"`{item}`" for item in taxonomies) + "."])
+                return "\n".join(lines) + "\n"
+            if section_identifier == "hugo-customization":
+                lines = []
+                for label, key in (("Layouts", "layout_directories"), ("Ressources", "asset_directories"), ("Fichiers statiques", "static_directories")):
+                    items = hugo.get(key) or []
+                    if items:
+                        lines.append(f"- {label} : " + ", ".join(f"`{item}`" for item in items) + ".")
+                return "\n".join(lines) + ("\n" if lines else "- Aucun emplacement de personnalisation n’est démontré.\n")
+            if section_identifier in {"hugo-build", "hugo-operator-build"}:
+                command = hugo.get("build_command")
+                return f"La construction démontrée utilise la commande `{command}`.\n" if command else "Aucune commande de construction n’est démontrée.\n"
+            if section_identifier == "hugo-operator-presentation":
+                url = hugo.get("base_url")
+                return f"Le site Hugo est configuré pour être publié à `{url}`.\n" if url else "L’URL publique du site n’est pas démontrée.\n"
+            if section_identifier == "hugo-operator-deployment":
+                script = hugo.get("deploy_script")
+                return f"Le script de publication détecté est `{script}`. Il doit être exécuté uniquement dans un environnement disposant des accès nécessaires.\n" if script else "Aucun script de publication n’est démontré.\n"
+            if section_identifier == "hugo-limitations":
+                return "Les commandes de prévisualisation et les procédures d’hébergement ne sont pas documentées au-delà des faits détectés.\n"
         if section_identifier == "prerequisites":
             lines = ["Prérequis démontrés :", ""]
             for item in knowledge.installation.prerequisites:

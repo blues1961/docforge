@@ -148,7 +148,7 @@ Remplir avec Ollama les documents manquants en aperçu.
 | Nom | Type | Nature | Requis | Défaut | Options | Description |
 |---|---|---|---|---|---|---|
 | path | Path | argument | non | Path('.') | — | Chemin du projet à documenter. |
-| model | str | option | non | 'gemma4:latest' | --model, -m | Modèle Ollama utilisé. |
+| model | str | option | non | 'gemma4:26b' | --model, -m | Modèle Ollama utilisé. |
 | clean | bool | option | non | False | --clean | Recréer entièrement le dossier d'aperçu. |
 | refresh | bool | option | non | False | --refresh | Régénérer aussi les documents déterministes déjà présents. |
 

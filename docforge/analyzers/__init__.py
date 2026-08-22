@@ -30,6 +30,10 @@ from docforge.analyzers.deployment import (
     DeploymentAnalyzer,
     DeploymentFacts,
 )
+from docforge.analyzers.hugo import (
+    HugoAnalyzer,
+    HugoFacts,
+)
 from docforge.analyzers.django_react_application import (
     ApplicationOverviewFacts,
     CapabilitiesFacts,
@@ -132,6 +136,8 @@ __all__ = [
     "ServiceEndpointFacts",
     "ServiceEndpointsFacts",
     "DeploymentFacts",
+    "HugoAnalyzer",
+    "HugoFacts",
     "InvariantSection",
     "TemplateAnalyzer",
     "TemplateFacts",

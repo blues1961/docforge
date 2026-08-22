@@ -17,6 +17,7 @@ from docforge.analyzers import (
     DjangoFacts,
     DjangoReactApplicationFacts,
     EnvironmentVariablesFacts,
+    HugoFacts,
     OperationalCommandsFacts,
     ProjectEnvironmentsFacts,
     ProjectTemplateFacts,
@@ -61,6 +62,7 @@ class ProjectKnowledge:
     api: ApiFacts
     specification: SpecificationFacts
     readme: ReadmeFacts
+    hugo: HugoFacts
 
     application: ApplicationOverviewFacts = field(
         default_factory=ApplicationOverviewFacts
@@ -105,7 +107,7 @@ class ProjectKnowledge:
 
 
 class ProjectKnowledgeBuilder:
-    SCHEMA_VERSION = 2
+    SCHEMA_VERSION = 3
     SUPPRESSED_PYTHON_CLI_FINDINGS = {
         "ENV002",
         "ENV003",
@@ -159,6 +161,7 @@ class ProjectKnowledgeBuilder:
         api = analyzer_results["api"]
         specification = analyzer_results["specification"]
         readme = analyzer_results["readme"]
+        hugo = analyzer_results["hugo"]
         security = analyzer_results["security"]
 
         cli = analyzer_results.get("cli")
@@ -205,6 +208,7 @@ class ProjectKnowledgeBuilder:
             api=api,
             specification=specification,
             readme=readme,
+            hugo=hugo,
             application=application_result.application,
             environments=application_result.environments,
             operational_commands=(

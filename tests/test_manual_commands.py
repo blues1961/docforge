@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from docforge.manual_commands import publish_manual
+from docforge.constants import DEFAULT_OLLAMA_MODEL
+from docforge.manual_commands import _manual_config, publish_manual
 
 
 def _build(root: Path, project: Path) -> None:
@@ -64,3 +65,10 @@ def test_manual_config_project_overrides_user(tmp_path: Path, monkeypatch):
     assert values["model"] == "project-model"
     assert values["num_ctx"] == 9000
     assert values["max_output_tokens"] == 1000
+
+
+def test_manual_config_uses_gemma4_26b_by_default(tmp_path: Path):
+    project = tmp_path / "project"
+    project.mkdir()
+
+    assert _manual_config(project)["model"] == DEFAULT_OLLAMA_MODEL

@@ -11,6 +11,7 @@ from docforge.analyzers import (
     CliAnalyzer,
     ConfigurationAnalyzer,
     DeploymentAnalyzer,
+    HugoAnalyzer,
     DjangoReactApplicationAnalyzer,
     PyprojectAnalyzer,
     PyprojectFacts,
@@ -64,6 +65,12 @@ def _analyze_deployment(
     return DeploymentAnalyzer().analyze(
         context.project
     )
+
+
+def _analyze_hugo(
+    context: AnalysisContext,
+):
+    return HugoAnalyzer().analyze(context.project)
 
 
 def _analyze_api(
@@ -152,6 +159,13 @@ def build_default_analyzer_registry() -> AnalyzerRegistry:
         RegisteredAnalyzer(
             name="deployment",
             analyze=_analyze_deployment,
+        )
+    )
+
+    registry.register(
+        RegisteredAnalyzer(
+            name="hugo",
+            analyze=_analyze_hugo,
         )
     )
 
