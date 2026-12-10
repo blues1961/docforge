@@ -137,14 +137,28 @@ Les fichiers de secrets des projets analysés ne doivent jamais être lus ni rep
 
 - Aucune cible Makefile significative détectée.
 
-## Documentation complémentaire
+## Navigation documentaire
 
-- [`README_DEV.md`](README_DEV.md)
-- [`AGENTS.md`](AGENTS.md)
-- [`CODEX_START.md`](CODEX_START.md)
-- [`INVARIANTS.md`](INVARIANTS.md)
-- [`docs/architecture.md`](docs/architecture.md)
-- [`docs/specification.md`](docs/specification.md)
+### Guides techniques actifs
+
+- [`README_DEV.md`](README_DEV.md) : environnement et pratiques de développement;
+- [`docs/architecture.md`](docs/architecture.md) : composants et flux internes;
+- [`docs/cli.md`](docs/cli.md) : référence des commandes;
+- [`docs/configuration.md`](docs/configuration.md) : fichiers, répertoires et configuration;
+- [`docs/security.md`](docs/security.md) : protections et modèle de sécurité;
+- [`docs/specification.md`](docs/specification.md) : exigences fonctionnelles et non fonctionnelles.
+
+Les règles destinées aux agents et contributeurs sont définies dans
+[`INVARIANTS.md`](INVARIANTS.md), [`CODEX_START.md`](CODEX_START.md) et
+[`AGENTS.md`](AGENTS.md).
+
+### Benchmarks et manuels historiques
+
+Les contenus sous `benchmarks/manuals/` sont des références figées et des
+résultats historiques utilisés pour les tests et comparaisons. Ils ne
+remplacent pas les guides techniques actifs ci-dessus. L’index des références
+du manuel docforge se trouve dans
+[`benchmarks/manuals/docforge/README.md`](benchmarks/manuals/docforge/README.md).
 
 ## Manuels de projet
 
